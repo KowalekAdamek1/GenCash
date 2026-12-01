@@ -1,0 +1,143 @@
+# ================= GenCash - konfiguracja =================
+# Wszystkie teksty obsługują kolory MiniMessage, np. <green>tekst</green>.
+
+interwal-sekundy: 5          # co ile sekund generatory produkują kasę
+limit-generatorow: 20        # ile generatorów może postawić jeden gracz
+pojemnosc-cykli: 720         # magazyn generatora = zysk * ta liczba (720 cykli po 5 s = 1 godzina)
+startowa-kasa: 200           # kasa nowego gracza
+
+# Ochrona mapy (działa w świecie ustawionym przez /gencash setup)
+ochrona-mapy: true           # gracze nie mogą niczego stawiać/niszczyć poza generatorami
+bez-glodu: true
+bez-mobow: true              # brak naturalnego spawnu mobów
+bez-pogody: true             # brak deszczu/burzy
+teleport-na-spawn: true      # teleport na spawn przy wejściu i po śmierci
+scoreboard: true             # tablica po prawej stronie ekranu
+min-przelew: 1               # minimalna kwota /pay
+
+# Poziomy generatorów
+#   nazwa      - nazwa wyświetlana
+#   blok       - materiał bloku generatora
+#   zysk       - kasa na jeden cykl
+#   cena       - cena w /sklep
+#   ulepszenie - koszt ulepszenia na NASTĘPNY poziom (0 = poziom maksymalny)
+poziomy:
+  1: {nazwa: "Węglowy",      blok: COAL_BLOCK,       zysk: 5,    cena: 100,     ulepszenie: 250}
+  2: {nazwa: "Żelazny",      blok: IRON_BLOCK,       zysk: 15,   cena: 1000,    ulepszenie: 1000}
+  3: {nazwa: "Złoty",        blok: GOLD_BLOCK,       zysk: 40,   cena: 5000,    ulepszenie: 4000}
+  4: {nazwa: "Redstone",     blok: REDSTONE_BLOCK,   zysk: 100,  cena: 20000,   ulepszenie: 15000}
+  5: {nazwa: "Lapis",        blok: LAPIS_BLOCK,      zysk: 250,  cena: 75000,   ulepszenie: 50000}
+  6: {nazwa: "Diamentowy",   blok: DIAMOND_BLOCK,    zysk: 600,  cena: 250000,  ulepszenie: 200000}
+  7: {nazwa: "Szmaragdowy",  blok: EMERALD_BLOCK,    zysk: 1500, cena: 1000000, ulepszenie: 800000}
+  8: {nazwa: "Netherytowy",  blok: NETHERITE_BLOCK,  zysk: 4000, cena: 5000000, ulepszenie: 0}
+
+# Rangi - kupowane po kolei w /ranga. mnoznik zwiększa zysk WSZYSTKICH Twoich generatorów.
+rangi:
+  1: {nazwa: "Gracz",      prefix: "<gray>[Gracz]",         koszt: 0,        mnoznik: 1.0, bonus-limit: 0}
+  2: {nazwa: "Górnik",     prefix: "<green>[Górnik]",       koszt: 5000,     mnoznik: 1.2, bonus-limit: 5}
+  3: {nazwa: "Kupiec",     prefix: "<aqua>[Kupiec]",        koszt: 25000,    mnoznik: 1.5, bonus-limit: 10}
+  4: {nazwa: "Biznesmen",  prefix: "<blue>[Biznesmen]",     koszt: 100000,   mnoznik: 2.0, bonus-limit: 15}
+  5: {nazwa: "Magnat",     prefix: "<light_purple>[Magnat]", koszt: 500000,  mnoznik: 2.5, bonus-limit: 20}
+  6: {nazwa: "Milioner",   prefix: "<gold>[Milioner]",      koszt: 2500000,  mnoznik: 3.0, bonus-limit: 30}
+  7: {nazwa: "Król",       prefix: "<red><bold>[Król]",     koszt: 10000000, mnoznik: 4.0, bonus-limit: 40}
+
+# Motyka - prawy przycisk na swoim generatorze odbiera kasę z bonusem (bonus w %).
+motyka:
+  1: {nazwa: "Drewniana",    material: WOODEN_HOE,    bonus: 0,   koszt: 0}
+  2: {nazwa: "Kamienna",     material: STONE_HOE,     bonus: 10,  koszt: 2000}
+  3: {nazwa: "Żelazna",      material: IRON_HOE,      bonus: 25,  koszt: 10000}
+  4: {nazwa: "Złota",        material: GOLDEN_HOE,    bonus: 50,  koszt: 50000}
+  5: {nazwa: "Diamentowa",   material: DIAMOND_HOE,   bonus: 100, koszt: 250000}
+  6: {nazwa: "Netherytowa",  material: NETHERITE_HOE, bonus: 200, koszt: 1500000}
+
+# Brush (szczotka) - prawy przycisk zbiera kasę ze WSZYSTKICH Twoich generatorów w promieniu.
+brush:
+  cooldown-ticki: 40
+  poziomy:
+    1: {nazwa: "Podstawowy",  promien: 3,  koszt: 0}
+    2: {nazwa: "Ulepszony",   promien: 5,  koszt: 5000}
+    3: {nazwa: "Mocny",       promien: 8,  koszt: 25000}
+    4: {nazwa: "Wielki",      promien: 12, koszt: 100000}
+    5: {nazwa: "Mistrzowski", promien: 16, koszt: 500000}
+    6: {nazwa: "Legendarny",  promien: 24, koszt: 2000000}
+
+wiadomosci:
+  prefix: "<dark_gray>[<gold>GenCash<dark_gray>] <gray>"
+  brak-uprawnien: "<red>Nie masz uprawnień do tej komendy."
+  tylko-gracz: "<red>Ta komenda jest dostępna tylko dla graczy."
+  nie-znaleziono-gracza: "<red>Nie znaleziono gracza <white>{gracz}<red>."
+  zla-liczba: "<red>Podaj poprawną liczbę dodatnią."
+  zly-poziom: "<red>Nie ma takiego poziomu. Dostępne: <white>1-{max}<red>."
+  nieznana-komenda: "<red>Nieznana komenda. Wpisz <white>/gencash pomoc<red>."
+  setup-ok: "<green>Gotowe! Ustawiono spawn tutaj oraz świat GenCash: <white>{swiat}<green>. Mapa jest gotowa do gry."
+  reload: "<green>Przeładowano konfigurację."
+  kasa: "<gray>Twoja kasa: <gold>{kwota}$"
+  kasa-gracza: "<gray>Kasa gracza <white>{gracz}<gray>: <gold>{kwota}$"
+  dano-kase: "<green>Dodano <gold>{kwota}$ <green>graczowi <white>{gracz}<green>."
+  dano-generator: "<green>Dano <white>{ilosc}x <yellow>generator {nazwa} <green>graczowi <white>{gracz}<green>."
+  otrzymano-generator: "<green>Otrzymałeś <white>{ilosc}x <yellow>generator {nazwa}<green>."
+  top-naglowek: "<gold><bold>TOP 10 najbogatszych"
+  top-wiersz: "<yellow>{miejsce}. <white>{gracz} <gray>- <gold>{kwota}$"
+  sklep-tytul: "Sklep generatorów"
+  sklep-kupiono: "<green>Kupiłeś <yellow>generator {nazwa} <green>za <gold>{cena}$<green>."
+  sklep-brak-kasy: "<red>Nie stać Cię! Potrzebujesz <gold>{cena}$<red>, masz <gold>{kasa}$<red>."
+  sklep-brak-miejsca: "<red>Masz pełny ekwipunek."
+  gen-postawiono: "<green>Postawiono generator <yellow>{nazwa}<green>. Kliknij go prawym przyciskiem, aby zarządzać."
+  gen-limit: "<red>Osiągnąłeś limit generatorów (<white>{limit}<red>)."
+  gen-zly-swiat: "<red>Generatory można stawiać tylko w świecie GenCash."
+  gen-cudzy: "<red>To nie jest Twój generator!"
+  gen-zabrano: "<green>Zabrałeś generator."
+  gen-odebrano: "<green>Odebrano <gold>{kwota}$ <green>z generatora."
+  gen-brak-zebranych: "<red>Generator nie zebrał jeszcze kasy."
+  gen-ulepszono: "<green>Ulepszono generator do poziomu <white>{poziom} <yellow>({nazwa})<green>!"
+  gen-max: "<red>Ten generator ma już maksymalny poziom."
+  gen-brak-kasy-ulepszenie: "<red>Ulepszenie kosztuje <gold>{cena}$<red>, a masz <gold>{kasa}$<red>."
+  spawn-brak: "<red>Spawn nie został jeszcze ustawiony. Admin musi użyć /gencash setup."
+  spawn-tp: "<green>Teleportowano na spawn."
+  pay-uzycie: "<red>Użycie: <white>/pay <gracz> <kwota>"
+  pay-siebie: "<red>Nie możesz przelać kasy samemu sobie."
+  pay-min: "<red>Minimalny przelew to <gold>{min}$<red>."
+  pay-brak-kasy: "<red>Nie masz tyle kasy. Masz <gold>{kasa}$<red>."
+  pay-wyslano: "<green>Przelałeś <gold>{kwota}$ <green>graczowi <white>{gracz}<green>."
+  pay-otrzymano: "<green>Gracz <white>{gracz} <green>przelał Ci <gold>{kwota}$<green>."
+  ranga-kupiona: "<green>Kupiłeś rangę <white>{ranga}<green>! Mnożnik zysku: <yellow>x{mnoznik}<green>, limit generatorów: <white>{limit}<green>."
+  ranga-brak-kasy: "<red>Ranga kosztuje <gold>{cena}$<red>, a masz <gold>{kasa}$<red>."
+  ranga-kolejnosc: "<red>Rangi kupuje się po kolei. Najpierw kup: <white>{ranga}<red>."
+  ranga-posiadana: "<red>Już masz tę rangę lub wyższą."
+  ranga-max: "<red>Masz już najwyższą rangę!"
+  ranga-ustawiona: "<green>Ustawiono rangę <white>{ranga} <green>graczowi <white>{gracz}<green>."
+  narzedzie-ulepszone: "<green>Ulepszono <yellow>{narzedzie} <green>do poziomu <white>{poziom} <yellow>({nazwa})<green>!"
+  narzedzie-max: "<red>To narzędzie ma już maksymalny poziom."
+  narzedzie-brak-kasy: "<red>Ulepszenie kosztuje <gold>{cena}$<red>, a masz <gold>{kasa}$<red>."
+  narzedzie-odebrano: "<green>Odebrałeś brakujące narzędzie."
+  brush-zebrano: "<green>Brush zebrał <gold>{kwota}$ <green>z <white>{ilosc} <green>generatorów."
+  brush-pusto: "<red>Brak kasy do zebrania w promieniu <white>{promien} <red>bloków."
+  motyka-zebrano: "<green>Motyka zebrała <gold>{kwota}$ <green>(bonus <yellow>+{bonus}%<green>)."
+  tego-nie-mozna: "<red>Tego przedmiotu nie można wyrzucić."
+  menu-tytul: "Menu GenCash"
+  portfel-tytul: "Twój portfel"
+  rangi-tytul: "Rangi"
+  motyka-tytul: "Ulepszanie motyki"
+  brush-tytul: "Ulepszanie brusha"
+  ustawiono-kase: "<green>Ustawiono."
+  pomoc:
+    - "<gold><bold>GenCash - pomoc"
+    - "<yellow>/gencash <gray>- menu serwera"
+    - "<yellow>/sklep <gray>- kup generatory"
+    - "<yellow>/kasa <gray>i <yellow>/portfel <gray>- kasa i statystyki"
+    - "<yellow>/ranga <gray>- kup rangę (większy zysk i limit)"
+    - "<yellow>/motyka <gray>i <yellow>/brush <gray>- ulepszaj narzędzia"
+    - "<yellow>/pay <gracz> <kwota> <gray>- przelej kasę"
+    - "<yellow>/spawn<gray>, <yellow>/top"
+    - "<gray>Postaw generator i kliknij go <white>prawym przyciskiem<gray>, by odebrać kasę lub ulepszyć."
+    - "<red>Admin: <yellow>/gencash setup<gray>, <yellow>daj <gracz> <poziom> [ilość]<gray>, <yellow>dajkase <gracz> <kwota><gray>, <yellow>ustawranga <gracz> <ranga><gray>, <yellow>reload"
+
+# /portfel - dostępne znaczniki: {kasa} {ranga} {mnoznik} {generatory} {limit} {zysk} {zysk-min} {motyka} {brush}
+portfel:
+  - "<gold><bold>===== Twój portfel ====="
+  - "<gray>Kasa: <gold>{kasa}$"
+  - "<gray>Ranga: <white>{ranga} <gray>(mnożnik <yellow>x{mnoznik}<gray>)"
+  - "<gray>Generatory: <white>{generatory}<gray>/<white>{limit}"
+  - "<gray>Zysk: <green>{zysk}$ <gray>na cykl, <green>{zysk-min}$ <gray>na minutę"
+  - "<gray>Motyka: <yellow>{motyka}"
+  - "<gray>Brush: <yellow>{brush}"

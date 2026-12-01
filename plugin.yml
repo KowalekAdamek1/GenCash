@@ -1,0 +1,37 @@
+name: GenCash
+version: 1.0.0
+main: pl.gencash.GenCashPlugin
+api-version: '1.21'
+author: GenCash
+description: Generatory kasy z ulepszeniami, sklepem i szybkim setupem mapy (po polsku).
+commands:
+  gencash:
+    description: Główna komenda GenCash
+    aliases: [gc]
+  kasa:
+    description: Pokazuje Twoją kasę
+    aliases: [bal, balance]
+  portfel:
+    description: Twój portfel i statystyki
+  sklep:
+    description: Sklep z generatorami
+  ranga:
+    description: Rangi - kup kolejną rangę
+    aliases: [rangi, rank]
+  motyka:
+    description: Ulepszanie motyki
+    aliases: [motyki]
+  brush:
+    description: Ulepszanie brusha (szczotki)
+    aliases: [brushe, szczotka]
+  pay:
+    description: Przelej kasę innemu graczowi
+    aliases: [przelej]
+  spawn:
+    description: Teleport na spawn
+  top:
+    description: Ranking najbogatszych
+permissions:
+  gencash.admin:
+    description: Administracja GenCash (setup, daj, dajkase, reload, omijanie ochrony)
+    default: op
